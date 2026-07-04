@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stacked — Hamburguesas en Santiago del Estero</title>
+<meta name="description" content="Stacked. Hamburguesas americanas premium en Santiago del Estero. Pedí online y recibí en tu puerta.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ CUSTOM CURSOR / GRAIN OVERLAY ============ -->
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
+    <a href="#inicio" class="navbar__logo">
+      <span class="navbar__logo-stack">STACKED</span>
+      <span class="navbar__logo-sub">Santiago del Estero</span>
+    </a>
+
+    <nav class="navbar__nav" id="navLinks">
+      <a href="#inicio" class="navbar__link">Inicio</a>
+      <a href="#menu" class="navbar__link">Menú</a>
+      <a href="#promos" class="navbar__link">Promociones</a>
+      <a href="#historia" class="navbar__link">Nosotros</a>
+      <a href="#galeria" class="navbar__link">Galería</a>
+      <a href="#opiniones" class="navbar__link">Opiniones</a>
+      <a href="#contacto" class="navbar__link">Contacto</a>
+    </nav>
+
+    <div class="navbar__actions">
+      <button class="cart-toggle" id="cartToggle" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20.5" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-toggle__count" id="cartCount">0</span>
+      </button>
+      <a href="#menu" class="btn btn--mustard navbar__cta">Pedir ahora</a>
+      <button class="burger-menu" id="burgerMenu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav drawer -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#inicio" class="mobile-nav__link">Inicio</a>
+  <a href="#menu" class="mobile-nav__link">Menú</a>
+  <a href="#promos" class="mobile-nav__link">Promociones</a>
+  <a href="#historia" class="mobile-nav__link">Nosotros</a>
+  <a href="#galeria" class="mobile-nav__link">Galería</a>
+  <a href="#opiniones" class="mobile-nav__link">Opiniones</a>
+  <a href="#contacto" class="mobile-nav__link">Contacto</a>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="hero__bg-label" aria-hidden="true">STACKED</div>
+
+  <div class="hero__intro">
+    <p class="eyebrow">Santiago del Estero · Desde la parrilla al pan</p>
+    <h1 class="hero__title">Capa por capa,<br> se construye <span>lo mejor.</span></h1>
+    <p class="hero__subtitle">Carne 100% vacuna, pan brioche horneado a diario y una receta que no se negocia.</p>
+    <div class="hero__ctas">
+      <a href="#menu" class="btn btn--red">Ver el menú</a>
+      <a href="#historia" class="btn btn--ghost">Nuestra historia</a>
+    </div>
+  </div>
+
+  <div class="hero__stage" id="heroStage">
+    <div class="burger-build" id="burgerBuild">
+      <!-- ingredient layers, stacked bottom to top -->
+      <div class="layer layer--shadow" data-layer="shadow"></div>
+      <div class="layer layer--bun-bottom" data-layer="bun-bottom"></div>
+      <div class="layer layer--lettuce" data-layer="lettuce"></div>
+      <div class="layer layer--tomato" data-layer="tomato"></div>
+      <div class="layer layer--onion" data-layer="onion"></div>
+      <div class="layer layer--patty layer--patty-1" data-layer="patty-1"></div>
+      <div class="layer layer--patty layer--patty-2" data-layer="patty-2"></div>
+      <div class="layer layer--bacon" data-layer="bacon"></div>
+      <div class="layer layer--cheese" data-layer="cheese"></div>
+      <div class="layer layer--bun-top" data-layer="bun-top">
+        <div class="sesame s1"></div><div class="sesame s2"></div><div class="sesame s3"></div>
+        <div class="sesame s4"></div><div class="sesame s5"></div><div class="sesame s6"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll-cue" aria-hidden="true">
+    <span></span>
+    Scrolleá para armar
+  </div>
+</section>
+
+<!-- ============ MENÚ ============ -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <p class="eyebrow">El menú</p>
+    <h2 class="section-title">Elegí tu capa favorita.</h2>
+    <div class="menu-filters" id="menuFilters">
+      <button class="menu-filter is-active" data-filter="todas">Todas</button>
+      <button class="menu-filter" data-filter="clasicas">Clásicas</button>
+      <button class="menu-filter" data-filter="premium">Premium</button>
+      <button class="menu-filter" data-filter="acompanamientos">Acompañamientos</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PROMOCIONES ============ -->
+<section class="promos" id="promos">
+  <div class="container">
+    <p class="eyebrow">Promociones</p>
+    <h2 class="section-title">Para compartir<br> o para no compartir.</h2>
+
+    <div class="promos__grid">
+      <article class="promo-card promo-card--featured">
+        <span class="promo-card__tag">Más pedida</span>
+        <h3>Combo Doble Stack</h3>
+        <p>2 hamburguesas doble medallón + papas grandes + 2 bebidas.</p>
+        <div class="promo-card__price"><span class="price-old">$18.900</span><span class="price-new">$15.500</span></div>
+        <button class="btn btn--black promo-card__cta" data-open-menu>Pedir combo</button>
+      </article>
+      <article class="promo-card">
+        <span class="promo-card__tag promo-card__tag--mustard">Lunes a jueves</span>
+        <h3>2x1 en Clásicas</h3>
+        <p>Llevá dos Stacked Clásica al precio de una. Válido de 19 a 23 hs.</p>
+        <button class="btn btn--outline promo-card__cta" data-open-menu>Ver más</button>
+      </article>
+      <article class="promo-card">
+        <span class="promo-card__tag promo-card__tag--mustard">Todos los días</span>
+        <h3>Menú Ejecutivo</h3>
+        <p>Hamburguesa simple + papas chicas + gaseosa. Ideal para el mediodía.</p>
+        <button class="btn btn--outline promo-card__cta" data-open-menu>Ver más</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTORIA ============ -->
+<section class="historia" id="historia">
+  <div class="container historia__grid">
+    <div class="historia__media" aria-hidden="true">
+      <div class="historia__frame">
+        <div class="historia__patty-icon"></div>
+      </div>
+    </div>
+    <div class="historia__copy">
+      <p class="eyebrow eyebrow--dark">Nuestra historia</p>
+      <h2 class="section-title">Empezamos con una parrilla<br> y una idea simple.</h2>
+      <p class="body-lg">Stacked nació en Santiago del Estero de una convicción tan simple como terca: una hamburguesa se hace bien o no se hace. Nada de atajos, nada de carne estirada, nada de pan de bolsa.</p>
+      <p class="body-lg">Hoy seguimos moliendo la carne todos los días, horneando el pan brioche a la mañana y armando cada pedido como si fuera el primero.</p>
+      <div class="historia__stats">
+        <div class="stat"><span class="stat__num">100%</span><span class="stat__label">Carne vacuna</span></div>
+        <div class="stat"><span class="stat__num">2607</span><span class="stat__label">Emiliano Santillán</span></div>
+        <div class="stat"><span class="stat__num">7/7</span><span class="stat__label">Días a la semana</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUÉ ELEGIRNOS ============ -->
+<section class="why" id="why">
+  <div class="container">
+    <p class="eyebrow">Por qué elegirnos</p>
+    <h2 class="section-title">No competimos por precio.<br> Competimos por calidad.</h2>
+
+    <div class="why__grid">
+      <article class="why-card">
+        <div class="why-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 12h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 16h12M8 19h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Carne recién molida</h3>
+        <p>Molemos el corte todos los días. Nunca queda de un día para otro.</p>
+      </article>
+      <article class="why-card">
+        <div class="why-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Armada al pedido</h3>
+        <p>Empezamos a construir tu hamburguesa recién cuando la pedís, no antes.</p>
+      </article>
+      <article class="why-card">
+        <div class="why-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 2 7l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Pan brioche propio</h3>
+        <p>Horneamos el pan en casa. Esponjoso, con la corteza justa.</p>
+      </article>
+      <article class="why-card">
+        <div class="why-card__icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3 8 4-16 3 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Delivery cuidado</h3>
+        <p>Empaque que sostiene la temperatura y evita que se humedezca el pan.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section class="gallery" id="galeria">
+  <div class="container">
+    <p class="eyebrow">Galería</p>
+    <h2 class="section-title">Cada capa, a la vista.</h2>
+  </div>
+  <div class="gallery__row" id="galleryRow"></div>
+</section>
+
+<!-- ============ OPINIONES ============ -->
+<section class="reviews" id="opiniones">
+  <div class="container">
+    <p class="eyebrow">Opiniones</p>
+    <h2 class="section-title">Lo que dicen<br> los que ya probaron.</h2>
+    <div class="reviews__track" id="reviewsTrack"></div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="instagram">
+  <div class="container instagram__header">
+    <p class="eyebrow">Seguinos</p>
+    <h2 class="section-title">@stacked.arg</h2>
+  </div>
+  <div class="instagram__grid" id="instagramGrid"></div>
+</section>
+
+<!-- ============ MAPA + CONTACTO ============ -->
+<section class="contact" id="contacto">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <p class="eyebrow">Contacto</p>
+      <h2 class="section-title">Encontranos.</h2>
+      <ul class="contact__list">
+        <li>
+          <span class="contact__label">Dirección</span>
+          <span class="contact__value">Emiliano Santillán 2607, Santiago del Estero</span>
+        </li>
+        <li>
+          <span class="contact__label">Teléfono</span>
+          <span class="contact__value">385 475-3688</span>
+        </li>
+        <li>
+          <span class="contact__label">Horario</span>
+          <span class="contact__value">Todos los días, 19:00 a 00:00</span>
+        </li>
+      </ul>
+      <a class="btn btn--red" id="whatsappDirect" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+
+      <form class="contact-form" id="contactForm">
+        <div class="field">
+          <input type="text" id="cf-name" placeholder=" " required>
+          <label for="cf-name">Nombre</label>
+        </div>
+        <div class="field">
+          <input type="tel" id="cf-phone" placeholder=" " required>
+          <label for="cf-phone">Teléfono</label>
+        </div>
+        <div class="field">
+          <textarea id="cf-message" placeholder=" " rows="3" required></textarea>
+          <label for="cf-message">Mensaje</label>
+        </div>
+        <button type="submit" class="btn btn--black">Enviar mensaje</button>
+      </form>
+    </div>
+
+    <div class="contact__map">
+      <iframe
+        title="Ubicación Stacked"
+        src="https://www.google.com/maps?q=Emiliano+Santill%C3%A1n+2607,+Santiago+del+Estero&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <span class="footer__logo">STACKED</span>
+      <p>Hamburguesas americanas premium.<br>Santiago del Estero, Argentina.</p>
+    </div>
+    <div class="footer__col">
+      <h4>Navegar</h4>
+      <a href="#menu">Menú</a>
+      <a href="#promos">Promociones</a>
+      <a href="#historia">Nosotros</a>
+      <a href="#opiniones">Opiniones</a>
+    </div>
+    <div class="footer__col">
+      <h4>Contacto</h4>
+      <a href="tel:3854753688">385 475-3688</a>
+      <span>Emiliano Santillán 2607</span>
+      <span>stacked.arg</span>
+    </div>
+    <div class="footer__col">
+      <h4>Seguinos</h4>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer__bottom container">
+    <span>© 2026 Stacked. Todos los derechos reservados.</span>
+  </div>
+</footer>
+
+<!-- ============ PRODUCT MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="product-modal" id="productModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="product-modal__media">
+      <div class="product-modal__icon" id="modalIcon"></div>
+    </div>
+    <div class="product-modal__body">
+      <h3 id="modalName">Nombre</h3>
+      <p class="product-modal__desc" id="modalDesc">Descripción</p>
+      <div class="product-modal__price" id="modalPrice">$0</div>
+
+      <div class="modal-section">
+        <span class="modal-section__label">Cantidad</span>
+        <div class="qty-stepper">
+          <button id="modalQtyMinus" aria-label="Restar">−</button>
+          <span id="modalQtyValue">1</span>
+          <button id="modalQtyPlus" aria-label="Sumar">+</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <span class="modal-section__label">Extras</span>
+        <div class="modal-checks" id="modalExtras">
+          <label class="modal-check"><input type="checkbox" value="Extra cheddar" data-price="900"><span>Extra cheddar</span><em>+$900</em></label>
+          <label class="modal-check"><input type="checkbox" value="Extra panceta" data-price="1200"><span>Extra panceta</span><em>+$1.200</em></label>
+          <label class="modal-check"><input type="checkbox" value="Doble carne" data-price="2500"><span>Doble carne</span><em>+$2.500</em></label>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <span class="modal-section__label">Quitar ingredientes</span>
+        <div class="modal-checks" id="modalRemovals">
+          <label class="modal-check modal-check--remove"><input type="checkbox" value="Sin cebolla"><span>Sin cebolla</span></label>
+          <label class="modal-check modal-check--remove"><input type="checkbox" value="Sin tomate"><span>Sin tomate</span></label>
+          <label class="modal-check modal-check--remove"><input type="checkbox" value="Sin lechuga"><span>Sin lechuga</span></label>
+          <label class="modal-check modal-check--remove"><input type="checkbox" value="Sin pepinillo"><span>Sin pepinillo</span></label>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <span class="modal-section__label">Observaciones</span>
+        <textarea id="modalObservations" rows="2" placeholder="Ej: bien cocida, salsa aparte..."></textarea>
+      </div>
+
+      <button class="btn btn--red modal-add-btn" id="modalAddBtn">Agregar al carrito — <span id="modalTotal">$0</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+
+  <!-- STEP 1: CART -->
+  <div class="cart-view" id="cartView">
+    <div class="cart-drawer__header">
+      <h3>Tu pedido</h3>
+      <button class="modal-close" id="cartClose" aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <p>Todavía no agregaste nada.</p>
+        <a href="#menu" class="btn btn--outline" id="cartEmptyCta">Ver el menú</a>
+      </div>
+    </div>
+    <div class="cart-drawer__footer" id="cartFooter" hidden>
+      <button class="cart-clear" id="cartClearBtn">Vaciar carrito</button>
+      <div class="cart-summary-line"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <div class="cart-summary-line"><span>Envío</span><span id="cartShipping">$0</span></div>
+      <div class="cart-summary-line cart-summary-line--total"><span>Total</span><span id="cartTotal">$0</span></div>
+      <button class="btn btn--red cart-checkout-btn" id="goToCheckout">Continuar</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: CHECKOUT -->
+  <div class="checkout-view" id="checkoutView" hidden>
+    <div class="cart-drawer__header">
+      <button class="checkout-back" id="checkoutBack" aria-label="Volver">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h3>Finalizar pedido</h3>
+      <button class="modal-close" id="checkoutClose" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <form class="checkout-form" id="checkoutForm">
+      <div class="field">
+        <input type="text" id="ck-name" placeholder=" " required>
+        <label for="ck-name">Nombre y apellido</label>
+      </div>
+      <div class="field">
+        <input type="tel" id="ck-phone" placeholder=" " required>
+        <label for="ck-phone">Teléfono</label>
+      </div>
+
+      <div class="delivery-toggle">
+        <button type="button" class="delivery-toggle__btn is-active" data-delivery="delivery">Delivery</button>
+        <button type="button" class="delivery-toggle__btn" data-delivery="retiro">Retiro en local</button>
+      </div>
+
+      <div id="deliveryFields">
+        <div class="field">
+          <input type="text" id="ck-address" placeholder=" ">
+          <label for="ck-address">Dirección</label>
+        </div>
+        <div class="field">
+          <input type="text" id="ck-reference" placeholder=" ">
+          <label for="ck-reference">Referencia (entre calles, timbre, etc.)</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <select id="ck-payment" required>
+          <option value="" disabled selected>Seleccioná un método</option>
+          <option value="Efectivo">Efectivo</option>
+          <option value="Transferencia">Transferencia</option>
+          <option value="Tarjeta en el local">Tarjeta en el local</option>
+        </select>
+        <label class="select-label" for="ck-payment">Método de pago</label>
+      </div>
+
+      <div class="field">
+        <textarea id="ck-comments" placeholder=" " rows="2"></textarea>
+        <label for="ck-comments">Comentarios adicionales</label>
+      </div>
+
+      <div class="checkout-summary">
+        <div class="cart-summary-line"><span>Subtotal</span><span id="ckSubtotal">$0</span></div>
+        <div class="cart-summary-line"><span>Envío</span><span id="ckShipping">$0</span></div>
+        <div class="cart-summary-line cart-summary-line--total"><span>Total</span><span id="ckTotal">$0</span></div>
+      </div>
+
+      <button type="submit" class="btn btn--red cart-checkout-btn">Enviar pedido por WhatsApp</button>
+    </form>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
