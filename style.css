@@ -217,16 +217,21 @@ ul{ list-style:none; margin:0; padding:0; }
 /* =========================================================
    HERO
 ========================================================= */
-.hero{
+.hero {
   position: relative;
   min-height: 100vh;
   display:flex;
   align-items:center;
   overflow: hidden;
   padding: 140px 32px 80px;
-  background: radial-gradient(ellipse 90% 60% at 50% 15%, var(--cream-soft), var(--cream) 65%);
+  /* Nueva imagen de fondo limpia (sin sombra oscura) */
+  background-image: url("ruta/a/tu/imagen_de_fondo_limpia.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* Fondo de color liso para que no haya transparencias oscuras */
+  background-color: var(--cream); 
 }
-
 .hero__bg-label{
   position:absolute; top: 6%; left:50%; transform: translateX(-50%);
   font-family: var(--font-display); font-weight:900;
@@ -260,134 +265,64 @@ ul{ list-style:none; margin:0; padding:0; }
   position: absolute;
   right: 6%;
   top: 50%;
-  transform: translateY(-46%);
-  width: min(46vw, 560px);
-  height: min(46vw, 560px);
+  transform: translateY(-50%);
+  width: min(30vw, 380px);
   z-index: 1;
 }
 
-.burger-build{
+/* =========================================================
+   HERO BURGER STACK - VISTA CENITAL (IMÁGENES 500x500)
+========================================================= */
+
+.burger-build {
   position: relative;
   width: 100%;
-  height: 100%;
+  max-width: 500px; /* Tamaño exacto de tu lienzo */
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.layer{
+/* Sombra base proyectada */
+.layer--shadow {
   position: absolute;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
+  width: 75%;
+  height: 75%;
+  background: radial-gradient(circle, rgba(26,22,17,0.35) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Base común: TODAS las imágenes ocupan exactamente el mismo cuadrado */
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
   will-change: transform, opacity;
+  /* Sombra suave para dar profundidad entre ingrediente e ingrediente */
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.18));
 }
 
-.layer--shadow{
-  bottom: 6%;
-  width: 72%;
-  height: 34px;
-  background: radial-gradient(ellipse, rgba(26,22,17,.35), transparent 70%);
-  border-radius: 50%;
-  filter: blur(4px);
-}
-
-.layer--bun-bottom{
-  bottom: 10%;
-  width: 78%;
-  height: 20%;
-  background: linear-gradient(180deg, #D89A54, #B9762F);
-  border-radius: 0 0 90px 90px / 0 0 60px 60px;
-  box-shadow: inset 0 -10px 18px rgba(0,0,0,.18);
-}
-
-.layer--lettuce{
-  bottom: 27%;
-  width: 88%;
-  height: 11%;
-  background: #7EA23B;
-  clip-path: polygon(0% 50%, 4% 10%, 10% 55%, 16% 5%, 22% 50%, 28% 8%, 34% 52%, 40% 12%, 46% 50%, 52% 6%, 58% 52%, 64% 10%, 70% 50%, 76% 8%, 82% 52%, 88% 15%, 94% 50%, 100% 20%, 100% 100%, 0% 100%);
-  filter: drop-shadow(0 6px 6px rgba(0,0,0,.12));
-}
-
-.layer--tomato{
-  bottom: 35%;
-  width: 68%;
-  height: 8%;
-  display:flex; align-items:center; justify-content:space-evenly;
-}
-.layer--tomato::before, .layer--tomato::after, .layer--tomato > span{
-  content:'';
-}
-.layer--tomato{ background: transparent; }
-.layer--tomato::before{
-  content:''; position:absolute; inset:0;
-  background: repeating-linear-gradient(90deg, #C1352B 0 14%, #E0574A 14% 16%, #C1352B 16% 30%);
-  border-radius: 50px;
-  opacity: .95;
-}
-
-.layer--onion{
-  bottom: 42%;
-  width: 70%;
-  height: 6%;
-  background: repeating-linear-gradient(100deg, #B98FC7 0 10%, #E9D6EF 10% 13%, #B98FC7 13% 23%);
-  border-radius: 40px;
-  opacity: .92;
-}
-
-.layer--patty{
-  width: 82%;
-  height: 11%;
-  background: linear-gradient(180deg, #5B3A26, #3E2717);
-  border-radius: 46% 46% 40% 40% / 60% 60% 40% 40%;
-  box-shadow: inset 0 -6px 10px rgba(0,0,0,.35), 0 6px 10px rgba(0,0,0,.2);
-}
-.layer--patty::after{
-  content:'';
-  position:absolute; inset: 22% 14%;
-  background-image:
-    linear-gradient(rgba(0,0,0,.25) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(0,0,0,.25) 2px, transparent 2px);
-  background-size: 22% 60%;
-  opacity: .5;
-}
-.layer--patty-1{ bottom: 48%; }
-.layer--patty-2{ bottom: 58%; }
-
-.layer--bacon{
-  bottom: 68%;
-  width: 74%;
-  height: 8%;
-  background: repeating-linear-gradient(-6deg, #A5432B 0 10px, #7A2A1A 10px 14px, #C4694A 14px 22px);
-  border-radius: 30px;
-  transform: translateX(-50%) rotate(-3deg);
-  box-shadow: 0 6px 10px rgba(0,0,0,.15);
-}
-
-.layer--cheese{
-  bottom: 74%;
-  width: 86%;
-  height: 12%;
-  background: #F0B429;
-  clip-path: polygon(0 0,100% 0,100% 35%,92% 60%,84% 40%,76% 75%,68% 42%,60% 68%,52% 38%,44% 72%,36% 40%,28% 65%,20% 38%,12% 70%,4% 42%,0 55%);
-  filter: drop-shadow(0 6px 8px rgba(0,0,0,.15));
-}
-
-.layer--bun-top{
-  bottom: 84%;
-  width: 84%;
-  height: 30%;
-  background: linear-gradient(180deg, #E8B168, #C4813A);
-  border-radius: 130px 130px 40px 40px / 150px 150px 20px 20px;
-  box-shadow: inset 0 10px 16px rgba(255,255,255,.25), inset 0 -8px 14px rgba(0,0,0,.15), 0 14px 20px rgba(0,0,0,.18);
-}
-.sesame{
-  position:absolute;
-  width: 8px; height: 5px;
-  background: #FBEFD8;
-  border-radius: 50%;
-  transform: rotate(var(--r,0deg));
-}
-.s1{ top:22%; left:30%; --r:-10deg; } .s2{ top:16%; left:48%; --r:5deg; }
-.s3{ top:24%; left:65%; --r:12deg; } .s4{ top:34%; left:38%; --r:-6deg; }
-.s5{ top:36%; left:57%; --r:8deg; } .s6{ top:20%; left:80%; --r:-14deg; }
+/* Z-INDEX: Solo definimos el orden de capas (de abajo hacia arriba) */
+.layer--bun-bottom { z-index: 1; }
+.layer--lettuce    { z-index: 2; }
+.layer--tomato     { z-index: 3; }
+.layer--onion      { z-index: 4; }
+.layer--patty-1    { z-index: 5; }
+.layer--patty-2    { z-index: 6; }
+.layer--bacon      { z-index: 7; }
+.layer--cheese     { z-index: 8; }
+.layer--bun-top    { z-index: 9; }
 
 .hero__scroll-cue{
   position:absolute; bottom: 36px; left:50%; transform: translateX(-50%);
@@ -746,7 +681,7 @@ ul{ list-style:none; margin:0; padding:0; }
   .burger-menu{ display:flex; }
   .navbar__cta{ display:none; }
   .hero{ padding-top: 120px; flex-direction:column; text-align:left; }
-  .hero__stage{ position: relative; right:auto; top:auto; transform:none; width: min(90vw,420px); height: min(90vw,420px); margin: 40px auto 0; }
+  .hero__stage{ position: relative; right:auto; top:auto; transform:none; width: min(70vw,320px); margin: 40px auto 0; }
   .hero__intro{ max-width: 100%; }
   .footer__grid{ grid-template-columns: 1fr 1fr; }
   .product-modal{ grid-template-columns: 1fr; }

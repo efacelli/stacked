@@ -137,56 +137,82 @@ function initSmoothAnchors(){
 /* ---------------------------------------------------------
    Hero burger-build animation (GSAP + ScrollTrigger)
 --------------------------------------------------------- */
-function initHeroAnimation(){
+function initHeroAnimation() {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  const order = ['bun-bottom','lettuce','tomato','onion','patty-1','patty-2','bacon','cheese','bun-top'];
+  // Orden exacto desde el pan de abajo hasta la tapa
+  const layersOrder = [
+    'bun-bottom',
+    'lettuce',
+    'tomato',
+    'onion',
+    'patty-1',
+    'patty-2',
+    'bacon',
+    'cheese',
+    'bun-top'
+  ];
 
-  order.forEach(name => {
+  // 1. Estado inicial: Arriba en el aire, un poco más grandes y transparentes
+  layersOrder.forEach(name => {
     const el = document.querySelector(`[data-layer="${name}"]`);
     if (!el) return;
-    gsap.set(el, { y: -140, opacity: 0, scale: .8, rotate: (Math.random() * 16 - 8) });
-  });
-  gsap.set('[data-layer="shadow"]', { opacity: 0, scaleX: .5 });
 
+    gsap.set(el, {
+      yPercent: -100,  // Viene flotando desde arriba
+      scale: 1.25,     // Efecto de cercanía a la cámara
+      opacity: 0,
+      rotation: Math.random() * 20 - 10 // Un toque suave de rotación
+    });
+  });
+
+  gsap.set('[data-layer="shadow"]', { opacity: 0, scale: 0.5 });
+
+  // 2. Timeline atada al scroll
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: '.hero',
       start: 'top top',
-      end: '+=140%',
-      scrub: .6,
+      end: '+=160%',
+      scrub: 0.7,
       pin: true,
-      anticipatePin: 1,
+      anticipatePin: 1
     }
   });
 
-  tl.to('[data-layer="shadow"]', { opacity: 1, scaleX: 1, duration: .4 }, 0);
+  // Aparece la sombra en el piso
+  tl.to('[data-layer="shadow"]', { opacity: 1, scale: 1, duration: 0.3 }, 0);
 
-  order.forEach((name, i) => {
+  // Caen los ingredientes uno a uno al centro exacto
+  layersOrder.forEach((name, index) => {
     tl.to(`[data-layer="${name}"]`, {
-      y: 0, opacity: 1, scale: 1, rotate: 0,
-      duration: .6,
+      yPercent: 0,
+      scale: 1,
+      opacity: 1,
+      rotation: 0,
+      duration: 0.5,
       ease: 'power2.out'
-    }, i * 0.55);
+    }, index * 0.3); // Desfase entre cada ingrediente
   });
 
+  // Movimiento del texto de fondo
   gsap.to('.hero__bg-label', {
-    y: -60,
-    opacity: 0.4,
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', scrub: .6 }
+    y: -40,
+    opacity: 0.2,
+    scrollTrigger: {
+      trigger: '.hero',
+      start: 'top top',
+      end: '+=160%',
+      scrub: 0.7
+    }
   });
 
-  // Recalculate pin/scroll positions once web fonts and layout have
-  // fully settled — otherwise ScrollTrigger measures the hero before
-  // fonts swap in, and the pinned section drifts out of sync when
-  // the user scrolls back up to the top.
   window.addEventListener('load', () => ScrollTrigger.refresh());
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   }
 }
-
 /* ---------------------------------------------------------
    Scroll reveal for sections (fade + rise)
 --------------------------------------------------------- */
